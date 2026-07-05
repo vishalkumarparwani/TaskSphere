@@ -1,0 +1,494 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #0B0F19;
+    background-image:
+        radial-gradient(ellipse at 20% 50%, rgba(124, 58, 237, 0.15) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 20%, rgba(99, 102, 241, 0.1) 0%, transparent 50%);
+    min-height: 100vh;
+    color: #E2E8F0;
+}
+
+.container {
+    display: flex;
+    height: 100vh;
+}
+
+.sidebar {
+    width: 250px;
+    min-width: 250px;
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    flex-direction: column;
+    transition: all 0.3s ease;
+}
+
+.sidebar h1 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #ffffff;
+    padding: 1.6rem 1.4rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    margin-bottom: 1rem;
+    letter-spacing: 0.5px;
+}
+
+.option {
+    padding: 0.75rem 1.4rem;
+    cursor: pointer;
+    border-left: 3px solid transparent;
+    margin: 2px 8px 2px 0;
+    border-radius: 0 8px 8px 0;
+    transition: all 0.3s ease;
+}
+
+.option:hover {
+    background: rgba(124, 58, 237, 0.15);
+    border-left: 3px solid #7c3aed;
+    transform: translateX(4px);
+}
+
+.option .view-heading {
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: none;
+    padding-bottom: 0;
+    margin-bottom: 0;
+    transition: all 0.3s ease;
+}
+
+.option:hover .view-heading {
+    color: #ffffff;
+}
+
+.option .view-heading span {
+    background: linear-gradient(90deg, #7c3aed, #6366f1);
+    color: #ffffff;
+    font-size: 0.65rem;
+    padding: 2px 8px;
+    border-radius: 99px;
+    font-weight: 600;
+}
+
+.content {
+    flex: 1;
+    padding: 2.5rem 3rem;
+    overflow-y: auto;
+    background: transparent;
+}
+
+#tasksView, #completedView, #dashboardView, #deletedView {
+    display: none;
+    max-width: 700px;
+}
+
+.view-heading {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.input-row {
+    display: flex;
+    gap: 0.6rem;
+    margin-bottom: 1.75rem;
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    padding: 0.75rem;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+input[type="text"], select, input[type="date"] {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.875rem;
+    padding: 0.7rem 1.1rem;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.05);
+    color: #E2E8F0;
+    outline: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+input[type="text"] {
+    flex: 1;
+}
+
+select {
+    min-width: 110px;
+}
+
+input[type="date"] {
+    min-width: 150px;
+    color-scheme: dark;
+}
+
+input[type="text"]:focus, select:focus, input[type="date"]:focus {
+    border-color: rgba(124, 58, 237, 0.6);
+    background: rgba(124, 58, 237, 0.08);
+    box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.15);
+}
+
+input[type="text"]::placeholder {
+    color: rgba(255, 255, 255, 0.25);
+}
+
+select option {
+    background: #1a1f2e;
+    color: #E2E8F0;
+}
+
+button {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 500;
+    padding: 0.45rem 0.9rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+button:active {
+    transform: scale(0.96);
+}
+
+button:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+}
+
+#addBtn {
+    background: linear-gradient(135deg, #7c3aed, #6366f1);
+    color: #ffffff;
+    padding: 0.7rem 1.4rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    box-shadow: 0 4px 15px rgba(124, 58, 237, 0.4);
+}
+
+#addBtn:hover {
+    box-shadow: 0 6px 20px rgba(124, 58, 237, 0.6);
+}
+
+.badge-low { background: #16a34a; color: white; }
+.badge-medium { background: #d97706; color: white; }
+.badge-high { background: #dc2626; color: white; }
+
+.task-meta {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    flex-wrap: nowrap;
+}
+
+.task-meta span:last-child {
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.45);
+    white-space: nowrap;
+}
+
+.badge-low, .badge-medium, .badge-high {
+    width: fit-content !important;
+    white-space: nowrap;
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 99px;
+}
+
+.task-actions {
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+}
+
+.task-main {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+#clearDeletedListBtn {
+    background: linear-gradient(135deg, #be185d, #db2777);
+    color: #ffffff;
+    padding: 0.55rem 1.1rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    box-shadow: 0 4px 15px rgba(190, 24, 93, 0.3);
+}
+
+#taskList, #completedList, #deletedList {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+}
+
+#taskList li, #completedList li, #deletedList li {
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    padding: 0.85rem 1.1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    gap: 0.6rem;
+    font-size: 0.875rem;
+    color: #E2E8F0;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+
+#taskList li:hover, #completedList li:hover, #deletedList li:hover {
+    background: rgba(255, 255, 255, 0.07);
+    border-color: rgba(124, 58, 237, 0.3);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+#taskList li span, #completedList li span, #deletedList li span {
+    /* flex: 1;
+    width: 100%; */
+    word-break: break-word;
+    overflow-wrap: break-word;
+}
+
+#taskList li button:nth-of-type(1),
+#completedList li button:nth-of-type(1) {
+    background: rgba(109, 40, 217, 0.2);
+    color: #a78bfa;
+    border: 1px solid rgba(109, 40, 217, 0.3);
+}
+
+#taskList li button:nth-of-type(2) {
+    background: rgba(67, 56, 202, 0.2);
+    color: #818cf8;
+    border: 1px solid rgba(67, 56, 202, 0.3);
+}
+
+#taskList li button:nth-of-type(3) {
+    background: rgba(190, 24, 93, 0.2);
+    color: #f472b6;
+    border: 1px solid rgba(190, 24, 93, 0.3);
+}
+
+#taskList li button:hover, #completedList li button:hover, #deletedList li button:hover {
+    filter: brightness(1.3);
+}
+
+#completedList li {
+    border-left: 3px solid #7c3aed;
+    border-radius: 0 10px 10px 0;
+    opacity: 0.7;
+}
+
+#completedList li span {
+    text-decoration: line-through;
+    color: rgba(167, 139, 250, 0.7);
+}
+
+
+#deletedList li {
+    border-left: 3px solid #db2777;
+    border-radius: 0 10px 10px 0;
+    opacity: 0.6;
+}
+
+#deletedList li span {
+    text-decoration: line-through;
+    color: rgba(244, 114, 182, 0.7);
+}
+
+
+.dashboard-cards {
+    display: flex;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+}
+
+.dashboard-card {
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    padding: 1.4rem 1.75rem;
+    min-width: 160px;
+    border-top: 3px solid #7c3aed;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+    border-color: rgba(124, 58, 237, 0.3);
+}
+
+.dashboard-card p {
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.4);
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+}
+
+.dashboard-card span {
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(124, 58, 237, 0.4);
+    border-radius: 99px;
+}
+
+/* TABLET */
+
+@media (min-width: 768px) and (max-width: 1024px) {
+    .content {
+        padding: 2rem 2rem;
+    }
+
+    .sidebar {
+        width: 220px;
+        min-width: 220px;
+    }
+
+    .input-row {
+        flex-wrap: wrap;
+    }
+
+    input[type="date"] {
+        min-width: 130px;
+    }
+}
+
+@media (max-width: 767px) {
+    .container {
+        flex-direction: column;
+        height: auto;
+        min-height: 100vh;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-width: unset;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        padding: 0.5rem;
+        border-right: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .sidebar h1 {
+        padding: 0.75rem 1rem;
+        border-bottom: none;
+        margin-bottom: 0;
+        flex: 1;
+    }
+
+    .option {
+        padding: 0.5rem 0.75rem;
+        margin: 2px;
+        border-radius: 8px;
+        border-left: none;
+        border-bottom: 2px solid transparent;
+    }
+
+    .option:hover {
+        border-left: none;
+        border-bottom: 2px solid #7c3aed;
+        transform: none;
+    }
+
+    .content {
+        padding: 1.5rem 1rem;
+    }
+
+    .input-row {
+        flex-wrap: wrap;
+    }
+
+    input[type="text"] {
+        width: 100%;
+        flex: unset;
+    }
+
+    select, input[type="date"] {
+        flex: 1;
+        min-width: unset;
+    }
+
+    #addBtn {
+        width: 100%;
+    }
+
+    #taskList li, #completedList li, #deletedList li {
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        flex-direction: column;
+        align-items: stretch;
+    }
+    #taskList li button, #completedList li button, #deletedList li button {
+        flex: 1;
+    }
+
+    .dashboard-cards {
+        flex-direction: column;
+    }
+
+    .dashboard-card {
+        min-width: unset;
+        width: 100%;
+    }
+    .task-main {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .task-meta {
+        width: 100%;
+    }
+
+    .badge-low, .badge-medium, .badge-high {
+        align-self: flex-start;
+    }
+}

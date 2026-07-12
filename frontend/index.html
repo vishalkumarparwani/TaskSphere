@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskSphere</title>
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+    <div class="container">
+
+        <section class="sidebar">
+            <h1>TaskSphere</h1>
+
+            <div class="option" id="dashboardBtn">
+                <h2 class="view-heading">Dashboard</h2>
+            </div>
+
+            <div class="option" id="tasksBtn">
+                <h2 class="view-heading">All Tasks<span id="taskCount_sidebar">0</span></h2>
+            </div>
+
+            <div class="option" id="completedBtn">
+                <h2 class="view-heading">Completed<span id="taskCompletedCount_sidebar">0</span></h2>
+            </div>
+
+            <div class="option" id="deletedBtn">
+                <h2 class="view-heading">Deleted Tasks<span id="taskDeletedCount_sidebar">0</span></h2>
+            </div>
+            <div class="option" id="logoutBtn">
+                <h2 class="view-heading">Logout</h2>
+            </div>
+        </section>
+
+        <section class="content">
+            <div id="tasksView">
+                <div class="input-row">
+                    <input type="text" id="taskInput" placeholder="Enter a task...">
+                    <select id="priorityInput">
+                        <option value="low">Low</option>
+                        <option value="medium">Medium</option>
+                        <option value="high">High</option>
+                    </select>
+                    <input type="date" id="dueDateInput">
+                    <button id="addBtn">Add Task</button>
+                </div>
+                <ul id="taskList"></ul>
+            </div>
+
+            <div id="completedView">
+                <h2 class="view-heading">Completed Tasks</h2>
+                <ul id="completedList"></ul>
+            </div>
+
+            <div id="dashboardView">
+                <h2 class="view-heading">Dashboard</h2>
+                <div class="dashboard-cards">
+                    <div class="dashboard-card">
+                        <p>Completed</p>
+                        <span id="dashboardCompleted">0</span>
+                    </div>
+                    <div class="dashboard-card">
+                        <p>Remaining</p>
+                        <span id="dashboardRemaining">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="deletedView">
+                <h2 class="view-heading">Deleted Tasks</h2>
+                <button id="clearDeletedListBtn">Clear All</button>
+                <ul id="deletedList"></ul>
+            </div>
+        </section>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+
+</html>

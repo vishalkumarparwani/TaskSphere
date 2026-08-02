@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+
 from jose import jwt
 from passlib.context import CryptContext
 
@@ -23,24 +23,4 @@ def create_token(data):
 
 def decode_token(token):
     return jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])
-=======
-from jose import jwt
-from passlib.context import CryptContext
 
-SECRET_KEY = "tasksphere123"
-ALGORITHM = "HS256"
-
-pwd_context = CryptContext(schemes=["bcrypt"])
-
-def hash_password(password):
-    return pwd_context.hash(password)
-
-def verify_password(plain, hashed):
-    return pwd_context.verify(plain, hashed)
-
-def create_token(data):
-    return jwt.encode(data, SECRET_KEY, algorithm=ALGORITHM)
-
-def decode_token(token):
-    return jwt.decode(token, SECRET_KEY, algorithm=ALGORITHM)
->>>>>>> 1ddf7ea319013a8a43f9841e753f0dae3e7a4089

@@ -1,6 +1,7 @@
 from database import Base
 from sqlalchemy import Column, Integer, String, ForeignKey
 from pydantic import BaseModel
+from typing import List
 
 class Task(Base):
     __tablename__ = "tasks"
@@ -21,7 +22,11 @@ class User(Base):
     password = Column(String)
 
 
+class ChatMessage(BaseModel):
+    role: str
+    content: str
+
 class ChatRequest(BaseModel):
     provider: str
     model: str
-    message: str
+    messages: List[ChatMessage]

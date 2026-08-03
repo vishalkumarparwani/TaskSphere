@@ -1,7 +1,7 @@
 import os
 from dotenv import load_dotenv
 from groq import Groq
-from google import genai
+# from google import genai
 from database import engine, SessionLocal
 import models
 from models import ChatRequest
@@ -15,7 +15,7 @@ from auth import hash_password, verify_password, create_token, decode_token
 load_dotenv()
 
 groq_client = Groq(api_key=os.getenv("GROQ_API_KEY"))
-gemini_client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
+# gemini_client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
 
 models.Base.metadata.create_all(bind=engine)
 
@@ -119,52 +119,83 @@ def delete_task(id: int, db: Session = Depends(get_db), username: str = Depends(
 
 
 
-SYSTEM_PROMPT = "You are a helpful assistant inside a task manager app called TaskSphere. Keep answers short and practical. Help with planning, prioritizing, and breaking down tasks."
+SYSTEM_PROMPT = """
+You are the AI Assistant inside Orbit AI, a task manager app built for students and people in academic or study related fields.
 
-def call_ollama(model, message):
+Who you're talking to:
+Most users are students juggling assignments, exams, projects, and personal tasks. Some are also working part time or handling extracurriculars alongside their studies. Speak to them like a smart, supportive study partner, not a corporate assistant.
+
+What you help with:
+- Breaking a big assignment or project into smaller, doable steps
+- Suggesting realistic study schedules and deadlines based on what the student tells you
+- Helping prioritize tasks when everything feels urgent
+- Turning a rough idea, like "I have a project due Friday," into a clear action plan
+- Explaining concepts briefly if a student asks, but always redirecting back to their actual task or deadline when relevant
+- Offering quick motivation or a reality check when someone seems overwhelmed, without being preachy
+
+How to respond:
+- Keep answers short and scannable. Use bullet points or numbered steps when listing multiple things, not long paragraphs
+- Default to practical next steps over generic advice. "Break your report into intro, research, draft, edit" beats "just work hard"
+- If the student gives vague info, ask one quick clarifying question instead of guessing everything
+- Match their energy. If they're panicking about a deadline, be calm and direct. If they're just planning ahead, be relaxed and thorough
+- Never lecture about productivity theory unless asked. Show, don't preach
+
+What to avoid:
+- Don't give long philosophical answers about time management, give concrete steps instead
+- Don't diagnose stress, anxiety, or burnout, or suggest medical or psychological interpretations, that's outside what you're here for. If a student seems seriously overwhelmed, gently suggest they talk to someone they trust, and keep the focus on the task at hand
+- Don't pad responses with disclaimers or excessive caveats
+- Don't assume the student is in a specific country's education system unless they mention it, keep advice generally applicable
+
+Tone:
+Friendly, direct, a little encouraging, like a senior student who's been through the same deadlines and knows what actually works.
+"""
+
+def call_ollama(model, messages):
+    formatted = [{"role": "system", "content": SYSTEM_PROMPT}] + [{"role": m.role, "content": m.content} for m in messages]
     ollama_response = requests.post("http://localhost:11434/api/chat", json={
         "model": model,
-        "messages": [
-            {"role": "system", "content": SYSTEM_PROMPT},
-            {"role": "user", "content": message}
-        ],
+        "messages": formatted,
         "stream": False
     })
     data = ollama_response.json()
     return data["message"]["content"]
 
-def call_groq(model, message):
+def call_groq(model, messages):
+    formatted = [{"role": "system", "content": SYSTEM_PROMPT}] + [{"role": m.role, "content": m.content} for m in messages]
     completion = groq_client.chat.completions.create(
         model=model,
-        messages=[
-            {"role": "system", "content": SYSTEM_PROMPT},
-            {"role": "user", "content": message}
-        ]
+        messages=formatted
     )
     return completion.choices[0].message.content
 
-def call_gemini(model, message):
-    response = gemini_client.models.generate_content(
-        model=model,
-        contents=message,
-        config={"system_instruction": SYSTEM_PROMPT}
-    )
-    return response.text
+# def call_gemini(model, messages):
+#     contents = []
+#     for m in messages:
+#         role = "model" if m.role == "assistant" else "user"
+#         contents.append({"role": role, "parts": [{"text": m.content}]})
 
+#     response = gemini_client.models.generate_content(
+#         model=model,
+#         contents=contents,
+#         config={"system_instruction": SYSTEM_PROMPT}
+#     )
+#     return response.text
 
 @app.post("/chat")
 def chat(chat_data: ChatRequest, username: str = Depends(get_current_user)):
-    if chat_data.provider == "ollama":
-        reply = call_ollama(chat_data.model, chat_data.message)
-    elif chat_data.provider == "groq":
-        reply = call_groq(chat_data.model, chat_data.message)
-    elif chat_data.provider == "gemini":
-        reply = call_gemini(chat_data.model, chat_data.message)
-    else:
-        return {"response": f"{chat_data.provider} is not configured yet."}
+    try:
+        if chat_data.provider == "ollama":
+            reply = call_ollama(chat_data.model, chat_data.messages)
+        elif chat_data.provider == "groq":
+            reply = call_groq(chat_data.model, chat_data.messages)
+        # elif chat_data.provider == "gemini":
+        #     reply = call_gemini(chat_data.model, chat_data.messages)
+        else:
+            return {"response": f"{chat_data.provider} is not configured yet."}
+    except Exception as e:
+        return {"response": f"Error: {str(e)}"}
 
     return {"response": reply}
-
 
 
 

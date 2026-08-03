@@ -4,8 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>OrbitAI - Task Manager</title>
+    <title>Orbit AI</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🪐</text></svg>">
     <script>
         window.currentTheme = window.currentTheme || 'dark';
         document.documentElement.setAttribute('data-theme', window.currentTheme);
@@ -49,7 +50,7 @@
             </div>
 
             <div class="sidebar-footer">
-                <div class="option" id="themeToggleBtn" onclick="toggleAppTheme()">
+                <div class="option" id="themeToggleBtn">
                     <i data-lucide="sun" id="themeIcon"></i>
                     <h2 class="view-heading"><span id="themeLabel">Light Mode</span></h2>
                 </div>
@@ -101,6 +102,7 @@
                     <i data-lucide="layout-dashboard"></i>
                     Dashboard Overview
                 </h2>
+                
                 <div class="dashboard-cards">
                     <div class="dashboard-card card-completed">
                         <div class="card-icon">
@@ -111,6 +113,7 @@
                             <span id="dashboardCompleted">0</span>
                         </div>
                     </div>
+
                     <div class="dashboard-card card-remaining">
                         <div class="card-icon">
                             <i data-lucide="clock"></i>
@@ -120,6 +123,36 @@
                             <span id="dashboardRemaining">0</span>
                         </div>
                     </div>
+
+                    <div class="dashboard-card priority-card">
+                        <p>Priority Overview</p>
+
+                        <div class="priority-item">
+                            <span>🔴 High</span>
+                            <strong id="highPriorityCount">0</strong>
+                        </div>
+
+                        <div class="priority-item">
+                            <span>🟠 Medium</span>
+                            <strong id="mediumPriorityCount">0</strong>
+                        </div>
+
+                        <div class="priority-item">
+                            <span>🟢 Low</span>
+                            <strong id="lowPriorityCount">0</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="quote-card">
+                    <div class="quote-header">
+                        <h3>💡 Daily Inspiration</h3>
+                        <button id="newQuoteBtn">New Quote</button>
+                    </div>
+
+                    <p id="dailyTip" class="daily-tip">
+                        Discipline is choosing what you want most over what you want now.
+                    </p>
                 </div>
             </div>
 
@@ -145,27 +178,52 @@
                                 <i data-lucide="sparkles"></i>
                                 AI Assistant
                             </h2>
-                            <div class="select-wrapper">
-                                <select id="aiModel">
-                                    <optgroup label="Ollama">
-                                        <option value="qwen3:8b" data-provider="ollama">Qwen3:8B</option>
-                                    </optgroup>
-                                    <optgroup label="ChatGPT">
-                                        <option value="gpt-5-mini" data-provider="openai">GPT-5 Mini</option>
-                                        <option value="gpt-5" data-provider="openai">GPT-5</option>
-                                    </optgroup>
-                                    <optgroup label="Gemini">
-                                        <option value="gemini-2.5-flash" data-provider="gemini">Gemini 2.5 Flash</option>
-                                        <option value="gemini-2.5-pro" data-provider="gemini">Gemini 2.5 Pro</option>
-                                    </optgroup>
-                                </select>
+                            <div class="header-controls">
+                                <button id="ollamaInfoBtn" type="button" title="Ollama setup info">
+                                    <i data-lucide="info"></i>
+                                </button>
+                                <div class="select-wrapper">
+                                    <select id="aiModel">
+                                        <optgroup label="Ollama">
+                                            <option value="qwen3:8b" data-provider="ollama">Qwen3:8B</option>
+                                        </optgroup>
+                                        <optgroup label="Groq">
+                                            <option value="openai/gpt-oss-20b" data-provider="groq">GPT OSS 20B</option>
+                                            <option value="openai/gpt-oss-120b" data-provider="groq">GPT OSS 120B</option>
+                                        </optgroup>
+                                    </select>
+                                </div>
                             </div>
+                        </div>
+
+                        <div class="ollama-info-panel" id="ollamaInfoPanel">
+                            <h4>Run Qwen3:8B Locally with Ollama</h4>
+                            <p>
+                                Qwen3:8B runs on <strong>your own computer</strong>, so you'll need Ollama installed.
+                                If you don't want to install Ollama, you can select <strong>Groq</strong> from the
+                                provider list instead.
+                            </p>
+                            <ol>
+                                <li>Download and install Ollama from <a href="https://ollama.com" target="_blank">ollama.com</a>.</li>
+                                <li>Open a terminal and run <code>ollama pull qwen3:8b</code></li>
+                                <li>If Ollama isn't already running, start it with <code>ollama serve</code></li>
+                                <li>Select <strong>Ollama → Qwen3:8B</strong> from the AI model list and start chatting.</li>
+                            </ol>
+                            <p>
+                                <strong>Minimum:</strong> 8 GB RAM (16 GB recommended). A GPU is optional but improves
+                                response speed.
+                            </p>
+                            <hr>
+                            <h4>Don't want to install Ollama?</h4>
+                            <p>No problem! Select <strong>Groq</strong> from the provider list.</p>
+                            <button id="closeOllamaInfo" type="button">Got it</button>
                         </div>
 
                         <div class="chat-messages" id="chatMessages">
                             <div class="ai-message">
                                 <i data-lucide="bot" class="msg-icon"></i>
-                                <div class="msg-content">Hello! I can help you organize tasks, break down complex projects, or brainstorm ideas. What are we working on today?</div>
+                                <div class="msg-content">Hello! I can help you organize tasks, break down complex
+                                    projects, or brainstorm ideas. What are we working on today?</div>
                             </div>
                         </div>
 
@@ -186,29 +244,8 @@
     </div>
 
     <script src="https://unpkg.com/lucide@latest"></script>
-    <script>
-        window.currentTheme = window.currentTheme || 'dark';
-
-        function toggleAppTheme() {
-            window.currentTheme = window.currentTheme === 'dark' ? 'light' : 'dark';
-            document.documentElement.setAttribute('data-theme', window.currentTheme);
-            
-            const themeLabel = document.getElementById('themeLabel');
-            const themeIcon = document.getElementById('themeIcon');
-            
-            if (themeLabel) {
-                themeLabel.textContent = window.currentTheme === 'dark' ? 'Light Mode' : 'Dark Mode';
-            }
-            if (themeIcon) {
-                themeIcon.setAttribute('data-lucide', window.currentTheme === 'dark' ? 'sun' : 'moon');
-                lucide.createIcons();
-            }
-        }
-
-        document.addEventListener('DOMContentLoaded', () => {
-            lucide.createIcons();
-        });
-    </script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
     <script src="main.js"></script>
 </body>
+
 </html>

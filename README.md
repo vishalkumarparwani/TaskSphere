@@ -89,7 +89,7 @@ Dashboard
 
 Users authenticate through the login interface before accessing Orbit AI.
 
-![Login](screenshots/login.png)
+![Login](screenshots/login-screen.png)
 
 ### 2. Invalid Login
 
@@ -107,7 +107,7 @@ The dashboard provides a centralized overview of the application's core function
 
 Orbit AI includes an integrated AI chatbot that allows users to interact with an AI assistant using natural-language prompts.
 
-![AI Chatbot](screenshots/chatbot.png)
+![AI Chatbot](screenshots/ai-chatbot.png)
 
 ### 5. AI Response
 

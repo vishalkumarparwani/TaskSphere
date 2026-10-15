@@ -199,8 +199,6 @@ SECRET_KEY=your_secret_key
 GROQ_API_KEY=your_groq_api_key
 ```
 
-Never commit your actual `.env` file or API keys to GitHub.
-
 ### 3. Set Up the Backend
 
 Navigate to the backend directory.
@@ -247,15 +245,6 @@ Orbit AI uses environment variables for application secrets and AI API credentia
 | `GROQ_API_KEY` | Groq API authentication |
 
 > `GEMINI_API_KEY` is not required yet since Gemini support is not active in the current code.
-
-### `.env.example`
-
-```env
-SECRET_KEY=your_secret_key
-GROQ_API_KEY=your_groq_api_key
-```
-
-> Security: never expose API keys or production secrets in source code, screenshots, or public repositories.
 
 ## Key Learning Outcomes
 
